@@ -1,0 +1,106 @@
+{
+  "cleaning": {
+    "raw_rows": 891,
+    "raw_cols": 12,
+    "clean_rows": 891,
+    "duplicates_removed": 0,
+    "missing_before": {
+      "Age": 177,
+      "Cabin": 687,
+      "Embarked": 2
+    },
+    "missing_after": 0
+  },
+  "overall_survival_%": 38.4,
+  "survivors": 342,
+  "by_sex": {
+    "female": {
+      "passengers": 314,
+      "survivors": 233,
+      "survival_rate_%": 74.2
+    },
+    "male": {
+      "passengers": 577,
+      "survivors": 109,
+      "survival_rate_%": 18.9
+    }
+  },
+  "by_class": {
+    "1": {
+      "passengers": 216,
+      "survivors": 136,
+      "survival_rate_%": 63.0
+    },
+    "2": {
+      "passengers": 184,
+      "survivors": 87,
+      "survival_rate_%": 47.3
+    },
+    "3": {
+      "passengers": 491,
+      "survivors": 119,
+      "survival_rate_%": 24.2
+    }
+  },
+  "by_age_group": {
+    "Child (0-12)": {
+      "passengers": 69,
+      "survivors": 40,
+      "survival_rate_%": 58.0
+    },
+    "Teen (13-18)": {
+      "passengers": 70,
+      "survivors": 30,
+      "survival_rate_%": 42.9
+    },
+    "Young adult (19-35)": {
+      "passengers": 505,
+      "survivors": 175,
+      "survival_rate_%": 34.7
+    },
+    "Adult (36-60)": {
+      "passengers": 225,
+      "survivors": 92,
+      "survival_rate_%": 40.9
+    },
+    "Senior (60+)": {
+      "passengers": 22,
+      "survivors": 5,
+      "survival_rate_%": 22.7
+    }
+  },
+  "by_fare_quartile": {
+    "Q1 (cheapest)": {
+      "passengers": 223,
+      "survivors": 44,
+      "survival_rate_%": 19.7
+    },
+    "Q2": {
+      "passengers": 224,
+      "survivors": 68,
+      "survival_rate_%": 30.4
+    },
+    "Q3": {
+      "passengers": 222,
+      "survivors": 101,
+      "survival_rate_%": 45.5
+    },
+    "Q4 (priciest)": {
+      "passengers": 222,
+      "survivors": 129,
+      "survival_rate_%": 58.1
+    }
+  },
+  "by_class_and_sex_%": {
+    "class 1, female": 96.8,
+    "class 1, male": 36.9,
+    "class 2, female": 92.1,
+    "class 2, male": 15.7,
+    "class 3, female": 50.0,
+    "class 3, male": 13.5
+  },
+  "median_age_survived": 27.0,
+  "median_age_died": 25.0,
+  "median_fare_survived": 26.0,
+  "median_fare_died": 10.5
+}
