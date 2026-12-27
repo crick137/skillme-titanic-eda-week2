@@ -1,8 +1,10 @@
 {
-  "task": "Clean Data & Find the Story: Titanic EDA (SkillMe Week 2)",
+  "task": "Clean Data and Engineer Features: Titanic (SkillMe Week 2)",
   "cleaning": {
     "raw_rows": 891,
     "raw_cols": 12,
+    "missing_cells_before": 866,
+    "missing_pct_before": 8.1,
     "clean_rows": 891,
     "duplicates_removed": 0,
     "missing_before": {
@@ -33,6 +35,135 @@
         "S"
       ]
     }
+  },
+  "clean_data_csv": {
+    "shape": [
+      891,
+      15
+    ],
+    "columns": [
+      "PassengerId",
+      "Survived",
+      "Pclass",
+      "Sex",
+      "Age",
+      "SibSp",
+      "Parch",
+      "Fare",
+      "Embarked",
+      "FamilySize",
+      "IsAlone",
+      "Title",
+      "AgeGroup",
+      "FareBand",
+      "HasCabin"
+    ],
+    "missing_total": 0
+  },
+  "engineered_features": [
+    "FamilySize",
+    "IsAlone",
+    "Title",
+    "AgeGroup",
+    "FareBand",
+    "HasCabin"
+  ],
+  "feature_survival_spread_pp": {
+    "Title": 63.7,
+    "FamilySize": 57.5,
+    "IsAlone": 20.2,
+    "HasCabin": 36.7,
+    "AgeGroup": 35.3,
+    "FareBand": 38.4
+  },
+  "strongest_engineered_feature": {
+    "feature": "Title",
+    "spread_pp": 63.7,
+    "highest_group": "Mrs",
+    "highest_rate_%": 79.4,
+    "lowest_group": "Mr",
+    "lowest_rate_%": 15.7
+  },
+  "by_title": {
+    "Master": {
+      "passengers": 40,
+      "survivors": 23,
+      "survival_rate_%": 57.5
+    },
+    "Miss": {
+      "passengers": 185,
+      "survivors": 130,
+      "survival_rate_%": 70.3
+    },
+    "Mr": {
+      "passengers": 517,
+      "survivors": 81,
+      "survival_rate_%": 15.7
+    },
+    "Mrs": {
+      "passengers": 126,
+      "survivors": 100,
+      "survival_rate_%": 79.4
+    },
+    "Rare": {
+      "passengers": 23,
+      "survivors": 8,
+      "survival_rate_%": 34.8
+    }
+  },
+  "by_family_size": {
+    "1": {
+      "passengers": 537,
+      "survivors": 163,
+      "survival_rate_%": 30.4
+    },
+    "2": {
+      "passengers": 161,
+      "survivors": 89,
+      "survival_rate_%": 55.3
+    },
+    "3": {
+      "passengers": 102,
+      "survivors": 59,
+      "survival_rate_%": 57.8
+    },
+    "4": {
+      "passengers": 29,
+      "survivors": 21,
+      "survival_rate_%": 72.4
+    },
+    "5": {
+      "passengers": 15,
+      "survivors": 3,
+      "survival_rate_%": 20.0
+    },
+    "6+": {
+      "passengers": 47,
+      "survivors": 7,
+      "survival_rate_%": 14.9
+    }
+  },
+  "by_is_alone": {
+    "0": {
+      "passengers": 354,
+      "survivors": 179,
+      "survival_rate_%": 50.6
+    },
+    "1": {
+      "passengers": 537,
+      "survivors": 163,
+      "survival_rate_%": 30.4
+    }
+  },
+  "correlation_with_survived": {
+    "Pclass": -0.338,
+    "IsAlone": -0.203,
+    "Age": -0.047,
+    "SibSp": -0.035,
+    "FamilySize": 0.017,
+    "Parch": 0.082,
+    "Fare": 0.257,
+    "HasCabin": 0.317
   },
   "overall_survival_%": 38.4,
   "survivors": 342,

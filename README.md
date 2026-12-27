@@ -1,11 +1,14 @@
-# Clean Data & Find the Story: Titanic EDA
+# Clean Data and Engineer Features: Titanic
 
 **SkillMe Data Science Internship — Week 2**
 
-Same Titanic dataset as Week 1, taken further: explore the raw data, clean it
-with documented decisions, then pose **three explicit questions** and answer
-each one with `groupby` / `pivot_table` evidence, a titled chart, and a
-1–2 sentence conclusion.
+Same Titanic dataset as Week 1, turned into a trustworthy, model-ready
+feature table: explore the raw data (`describe` / `info` / `isnull`), handle
+missing values by type with written reasons, engineer **six leak-free
+features**, and save [`clean_data.csv`](clean_data.csv) — 891 rows × 15
+columns, **0 missing values** (raw data had 866 missing cells, 8.1%).
+Engineered features are then charted against survival, and three story
+questions are answered with `groupby` / `pivot_table` evidence.
 
 **The three questions**
 
@@ -41,8 +44,44 @@ Overall, **38.4% of passengers survived** (342 of 891).
 | Inconsistent category names | `Sex` ∈ {female, male}, `Embarked` ∈ {C, Q, S} | Unique values inspected, then normalised (strip whitespace, `Sex` lower-case + f/m → female/male, `Embarked` upper-case) so `groupby` can never split one category into two; values were already consistent, and the check is logged in `findings.json` |
 | Data types | mixed | `Survived`/`Pclass` → int, `Age`/`Fare` → float, `Sex`/`Embarked` → category |
 
-After cleaning: 891 rows, 0 missing values. Derived columns `AgeGroup` and
-`FareQuartile` were added for grouped analysis.
+Missing-value strategy by type: numeric → median (`Age`, per class),
+categorical → mode (`Embarked`), mostly-missing → drop + flag (`Cabin` →
+`HasCabin`). After cleaning: 891 rows, 0 missing values.
+
+## Engineered features (leak-free)
+
+None of these is derived from the `Survived` target — each comes only from
+columns known before the outcome (`SibSp`/`Parch`/`Name`/`Age`/`Fare`/
+`Cabin` presence), so there is no target leakage.
+
+| Feature | Definition | Meaning |
+|---|---|---|
+| `FamilySize` | `SibSp + Parch + 1` | Total family aboard; mid-size families survived best |
+| `IsAlone` | `1` if `FamilySize == 1` | Travelling alone (30.4% survived vs 50.6% with family) |
+| `Title` | Extracted from `Name`, rare titles grouped (`Mr`/`Miss`/`Mrs`/`Master`/`Rare`) | Social role / sex / age proxy — strongest engineered feature |
+| `AgeGroup` | Child / Teen / Young adult / Adult / Senior bins | Captures the non-linear age effect |
+| `FareBand` | Fare quartile Q1–Q4 | Wealth/class proxy, robust to fare outliers |
+| `HasCabin` | `1` if a cabin was recorded | Cabin-location/deck proxy from the sparse `Cabin` column |
+
+`clean_data.csv` columns: `PassengerId, Survived, Pclass, Sex, Age, SibSp,
+Parch, Fare, Embarked, FamilySize, IsAlone, Title, AgeGroup, FareBand,
+HasCabin` (891 × 15, missing = 0, verified programmatically in
+`analysis.py` with assertions). `Name`/`Ticket` are dropped after feature
+extraction.
+
+### Engineered features vs survival
+
+![Survival by Title](charts/survival_by_title.png)
+
+![Survival by Family Size](charts/survival_by_family_size.png)
+
+![Numeric feature correlation with survival](charts/feature_correlation_with_survival.png)
+
+**Strongest engineered feature: `Title`** — Mrs **79.4%** (100/126) and Miss
+70.3% vs Mr **15.7%** (81/517), a 63.7-percentage-point spread.
+`FamilySize` is next (57.5 pp): families of 4 survived at 72.4%, solo
+travellers 30.4%, and large families (6+) only 14.9% — travelling with a
+small family helped, travelling in a large group hurt.
 
 ## Q1 — Does sex predict survival?
 
@@ -116,7 +155,7 @@ between (19–35: 34.7%).
 
 ```bash
 pip install -r requirements.txt
-python analysis.py        # explore -> clean -> Q1/Q2/Q3 evidence, conclusions, charts/
+python analysis.py        # explore -> clean -> engineer features -> clean_data.csv, charts/, findings.json
 ```
 
 Or open [`titanic_eda.ipynb`](titanic_eda.ipynb) in Jupyter for the narrated
@@ -126,9 +165,10 @@ the cleaning log and per-question evidence, are in `findings.json`.
 ## Project structure
 
 ```
-├── analysis.py          # explore + cleaning + Q1/Q2/Q3 analysis + chart generation
+├── analysis.py          # explore + cleaning + feature engineering + charts
+├── clean_data.csv       # model-ready feature table (891 x 15, 0 missing)
 ├── titanic_eda.ipynb    # narrated notebook (executed, outputs embedded)
-├── findings.json        # cleaning log + per-question evidence & conclusions
-├── data/titanic.csv     # dataset
-└── charts/              # 4 PNG charts (Q1 sex, Q2 class, Q2 fare, Q3 age)
+├── findings.json        # cleaning log, feature spreads & per-question evidence
+├── data/titanic.csv     # raw dataset
+└── charts/              # 7 PNG charts (title, family size, correlation, Q1-Q3)
 ```
